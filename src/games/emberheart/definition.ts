@@ -1,4 +1,5 @@
 import { GameDef } from '../../core/types/GameDef';
+import { RowDef } from '../../core/types/RowDef';
 import { WinMode } from '../../core/types/WinMode';
 import PathUtils from '../../core/utils/PathUtils';
 
@@ -11,6 +12,43 @@ import PathUtils from '../../core/utils/PathUtils';
 export default function getDefinition(): GameDef {
 	const gameTitle = 'Emberheart';
 	const pu = new PathUtils(gameTitle);
+
+	const rows = [
+		{
+			id: 'dragons',
+			name: 'Dragons',
+			description:
+				'The Glory value of each of your Dragons, regardless of whether they are attached or not.',
+			icon: pu.getAbsoluteImagePath('dragon'),
+		},
+		{
+			id: 'attribute',
+			name: 'Attribute track',
+			description:
+				'The highest unlocked Glory value on each Attribute track (Glory values within a single track do not accumulate).',
+			icon: pu.getAbsoluteImagePath('attribute'),
+		},
+		{
+			id: 'hero',
+			name: 'Hero cards',
+			description:
+				'The Glory value of each Hero card, provided that a Dragon of the matching color is attached and the scoring condition is met.',
+			icon: pu.getAbsoluteImagePath('hero'),
+		},
+		{
+			id: 'garrison',
+			name: 'Garrison cards',
+			description: 'The Glory value of each completed Garrison card.',
+			icon: pu.getAbsoluteImagePath('garrison'),
+		},
+		{
+			id: 'flame',
+			name: 'Flame position',
+			description:
+				'The final position of your Flame marker on the Flame track.',
+			icon: pu.getAbsoluteImagePath('flame'),
+		},
+	];
 
 	return {
 		title: gameTitle,
@@ -26,36 +64,64 @@ export default function getDefinition(): GameDef {
 		secondaryColor: '#65394A',
 		playerSizes: [2, 3, 4],
 		winMode: WinMode.MOST,
-		rows: [
+		rows: copyAndModifyRows(rows, 'basic'),
+		extensions: {
+			'Flame Variant': {
+				excludeRows: [
+					'dragons-basic',
+					'attribute-basic',
+					'hero-basic',
+					'garrison-basic',
+					'flame-basic',
+				],
+				rows: [
+					getFlameVariantRoundRow(pu, 'I', 'flame-variant-r1'),
+					getFlameVariantRoundRow(pu, 'II'),
+					getFlameVariantRoundRow(pu, 'III'),
+					getFlameVariantRoundRow(pu, 'IV'),
+					getFlameVariantRoundRow(pu, 'V'),
+					...copyAndModifyRows(rows, 'flame-variant'),
+				],
+			},
+		},
+		labels: [
 			{
-				name: 'Dragons',
-				description:
-					'The Glory value of each of your Dragons, regardless of whether they are attached or not.',
-				icon: pu.getAbsoluteImagePath('dragon'),
+				beforeID: 'dragons-flame-variant',
+				label: 'End Game',
 			},
 			{
-				name: 'Attribute track',
-				description:
-					'The highest unlocked Glory value on each Attribute track (Glory values within a single track do not accumulate).',
-				icon: pu.getAbsoluteImagePath('attribute'),
-			},
-			{
-				name: 'Hero cards',
-				description:
-					'The Glory value of each Hero card, provided that a Dragon of the matching color is attached and the scoring condition is met.',
-				icon: pu.getAbsoluteImagePath('hero'),
-			},
-			{
-				name: 'Garrison cards',
-				description: 'The Glory value of each completed Garrison card.',
-				icon: pu.getAbsoluteImagePath('garrison'),
-			},
-			{
-				name: 'Flame position',
-				description:
-					'The final position of your Flame marker on the Flame track.',
-				icon: pu.getAbsoluteImagePath('flame'),
+				beforeID: 'flame-variant-r1',
+				label: 'During Game',
 			},
 		],
 	};
 }
+
+const copyAndModifyRows = (rows: RowDef[], idAppend: string): RowDef[] => {
+	return rows.map((row) => {
+		const newRow: RowDef = { ...row };
+		newRow.id = `${row.id}-${idAppend}`;
+		return newRow;
+	});
+};
+
+const getFlameVariantRoundRow = (
+	pu: PathUtils,
+	round: string,
+	id = '',
+): RowDef => {
+	return {
+		id: id,
+		name: 'Flame position after Round ' + round,
+		description:
+			'Gain or loose points based on how far your Flame marker is on the Flame track from the starting position after Round ' +
+			round +
+			'.',
+		icon: pu.getAbsoluteImagePath('flame'),
+		iconText: {
+			text: round,
+			color: '#fad233',
+			outlineColor: '#4b3b24',
+		},
+	};
+};
