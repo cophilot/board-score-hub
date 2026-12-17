@@ -59,11 +59,13 @@ import YukonAirways from './games/yukon-airways/main';
 import CarcassonneLabyrinth from './games/carcassonne-labyrinth/main';
 import Emberheart from './games/emberheart/main';
 import Fishing from './games/fishing/main';
+import ThroughTheDesert from './games/through-the-desert/main';
 // ~~new-game-import~~
 
 export function getAllGames(): GameWithView[] {
 	return [
 		// ~~new-game~~
+		ThroughTheDesert,
 		Fishing,
 		Emberheart,
 		FitToPrint,
