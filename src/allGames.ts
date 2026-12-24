@@ -60,11 +60,13 @@ import CarcassonneLabyrinth from './games/carcassonne-labyrinth/main';
 import Emberheart from './games/emberheart/main';
 import Fishing from './games/fishing/main';
 import ThroughTheDesert from './games/through-the-desert/main';
+import TheWhiteCastleDuel from './games/the-white-castle-duel/main';
 // ~~new-game-import~~
 
 export function getAllGames(): GameWithView[] {
 	return [
 		// ~~new-game~~
+		TheWhiteCastleDuel,
 		ThroughTheDesert,
 		Fishing,
 		Emberheart,
