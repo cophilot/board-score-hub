@@ -1,5 +1,5 @@
 import './BoardScorePage.scss';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PlayerSwitch from '../../components/PlayerSwitch/PlayerSwitch';
 import StyleUtils from '../../utils/StyleUtils';
 import {
@@ -7,7 +7,6 @@ import {
 	BoardScoreTableProps,
 } from '../BoardScoreTable/BoardScoreTable';
 import { useNavigate } from 'react-router-dom';
-import UIUtils from '../../utils/UIUtils';
 import { GameDef } from '../../types/GameDef';
 import { ButtonDefinition, GameMenu } from '../../components/GameMenu/GameMenu';
 import { RowDef } from '../../types/RowDef';
@@ -83,6 +82,7 @@ export function BoardScorePage({
 
 	//** START STATES **//
 	const [savedPlay, setSavedPlay] = useState<boolean>(false);
+	const printDate = useRef<HTMLElement>(null);
 	//** END STATES **//
 
 	//** START FUNCTIONS **//
@@ -104,6 +104,16 @@ export function BoardScorePage({
 			state.removeEmitter(id);
 		};
 	}, [state]);
+	useEffect(() => {
+		// A game can stay open overnight. Refresh even when printing via Ctrl+P.
+		const updatePrintDate = () => {
+			if (printDate.current) {
+				printDate.current.textContent = getDateString();
+			}
+		};
+		window.addEventListener('beforeprint', updatePrintDate);
+		return () => window.removeEventListener('beforeprint', updatePrintDate);
+	}, []);
 	//** END HOOKS **//
 
 	const buttonDefinitions: ButtonDefinition[] = useMemo(() => {
@@ -117,7 +127,7 @@ export function BoardScorePage({
 			{
 				label: 'Export',
 				iconClass: 'bi bi-box-arrow-up',
-				onClick: print,
+				onClick: () => window.print(),
 			},
 			{
 				label: 'QR Code',
@@ -246,7 +256,7 @@ export function BoardScorePage({
 				{logo}
 				<TableHeading definition={definition} />
 				<h2 className="print-show">
-					<i>{getDateString()}</i>
+					<i ref={printDate} />
 				</h2>
 				<GameMenu buttonDefinitions={buttonDefinitions} />
 				<PlayerSwitch
@@ -337,34 +347,6 @@ function exitSharedState() {
 	const newUrl = currUrl.split('/share/')[0];
 	window.history.pushState({}, '', newUrl);
 	window.location.reload();
-}
-
-/**
- * Print the current page
- */
-function print() {
-	const TIMEOUT = 500;
-
-	const displayStyles = UIUtils.hideElementsWithClass('print-hide');
-	UIUtils.showElementsWithClass('print-show');
-
-	setTimeout(() => {
-		const html = document.documentElement.outerHTML;
-		const win = window.open('', 'printwindow');
-		if (!win) {
-			alert('Please allow popups for this website');
-			return;
-		}
-		win.document.write(html);
-		setTimeout(() => {
-			win.print();
-			win.close();
-			setTimeout(() => {
-				UIUtils.showElementsWithClass('print-hide', displayStyles);
-				UIUtils.hideElementsWithClass('print-show');
-			}, TIMEOUT);
-		}, TIMEOUT);
-	}, TIMEOUT);
 }
 
 /**

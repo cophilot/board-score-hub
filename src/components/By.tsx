@@ -7,9 +7,8 @@
 function By() {
 	return (
 		<div
+			className="site-credit"
 			style={{
-				marginTop: '50px',
-				marginBottom: '250px',
 				fontSize: '16px',
 				display: 'flex',
 				justifyContent: 'center',

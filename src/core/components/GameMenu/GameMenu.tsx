@@ -74,7 +74,7 @@ export function GameMenu({ buttonDefinitions }: GameMenuProps) {
 
 function QuickGameMenu({ definitions }: { definitions: ButtonDefinition[] }) {
 	return (
-		<div className="quick-game-menu">
+		<div className="quick-game-menu print-hide">
 			{definitions.map((buttonDef, i) => (
 				<i
 					key={i}

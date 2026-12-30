@@ -226,7 +226,11 @@ export function BoardScoreTable({
 							<th key="-1"></th>
 							{playerSizes.map((index) => (
 								<th key={index}>
+									<span className="print-show">
+										{state.getPlayerNamesAt(index) || 'P' + (index + 1)}
+									</span>
 									<input
+										className="print-hide"
 										type="text"
 										placeholder={'P' + (index + 1)}
 										value={state.getPlayerNamesAt(index)}
@@ -468,7 +472,7 @@ function FirstRowCell({ state, row, onShowHelp }: FirstRowCellProps) {
 	let inner = <>{row.name}</>;
 	if (row.icon || row.iconFn) {
 		inner = (
-			<div>
+			<div className="print-hide">
 				<img
 					src={row.icon || row.iconFn?.(state.getCurrPlayerSize())}
 					alt={row.name}
@@ -500,6 +504,9 @@ function FirstRowCell({ state, row, onShowHelp }: FirstRowCellProps) {
 			onClick={() => onShowHelp && onShowHelp()}
 		>
 			{inner}
+			{(row.icon || row.iconFn) && (
+				<span className="print-show">{row.name}</span>
+			)}
 		</td>
 	);
 }

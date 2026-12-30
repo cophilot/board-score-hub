@@ -4,6 +4,36 @@
 	flex-direction: column;
 	align-items: center;
 	margin-bottom: 50px;
+	@media print {
+		margin-bottom: 0;
+		// A missing remote banner still has a negative margin on screen.
+		> .image-transparency-gradient {
+			display: none;
+		}
+		--font-color: #111;
+		--bg-color: white;
+		color: #111;
+		caret-color: transparent;
+		.board-score-table {
+			th,
+			td,
+			input,
+			input::placeholder {
+				color: #111;
+				background: white;
+			}
+			th {
+				overflow-wrap: anywhere;
+			}
+			tr {
+				break-inside: avoid;
+			}
+		}
+		h1,
+		h2 {
+			margin: 10px 0;
+		}
+	}
 	.nav-btn {
 		margin-top: 20px;
 		min-width: 170px;
