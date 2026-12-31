@@ -61,6 +61,20 @@ export default function getDefinition(): GameDef {
 				icon: ogPu.getAbsoluteImagePath('resources'),
 				description: 'Get points for resources you have left.',
 			},
+			{
+				name: '3 Points Crane',
+				icon: pu.getAbsoluteImagePath('3'),
+				description: 'Get 3 points if you have the 3 points crane.',
+				checkValue: 3,
+				exclusiveCheck: true,
+			},
+			{
+				name: '7 Points Crane',
+				icon: pu.getAbsoluteImagePath('7'),
+				description: 'Get 7 points if you have the 7 points crane.',
+				checkValue: 7,
+				exclusiveCheck: true,
+			},
 		],
 	};
 }
