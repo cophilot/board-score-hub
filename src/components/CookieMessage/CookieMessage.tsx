@@ -15,7 +15,7 @@ function CookieMessage() {
 	return (
 		<>
 			{visible && (
-				<div className="cookie-message">
+				<div className="cookie-message print-hide">
 					<h2>
 						This website uses cookies to ensure you get the best experience on
 						our website.

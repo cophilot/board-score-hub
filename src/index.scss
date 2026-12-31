@@ -111,6 +111,22 @@ p {
 .print-show {
 	display: none;
 }
+
+@media screen {
+	.site-credit {
+		margin: 50px 0 250px;
+	}
+}
+
+@media print {
+	.print-hide {
+		display: none !important;
+	}
+	.print-show {
+		display: block;
+	}
+}
+
 .wide {
 	min-width: 300px;
 }
